@@ -34,7 +34,7 @@ document.addEventListener('click', function(e){
   if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault();
   var f = document.createElement('iframe');
-  f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0&hl=ko&playsinline=1';
+  f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0&hl=ko&cc_load_policy=1&cc_lang_pref=en&playsinline=1';
   f.title = a.getAttribute('aria-label').replace('영상 재생: ', '');
   f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   f.allowFullscreen = true;
