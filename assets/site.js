@@ -27,3 +27,17 @@ if (moved && document.querySelector('.hero')) location.replace(moved);
 // 휴대폰에서 현재 서비스 탭이 화면 밖에 있으면 보이게 옮김
 var tab = document.querySelector('.tabs a[aria-current]');
 if (tab) tab.parentNode.scrollLeft = tab.offsetLeft - 24;
+
+// 유튜브 참고 영상: 누르면 그 자리에서 재생. 스크립트가 막힌 환경에서는 유튜브로 이동
+document.addEventListener('click', function(e){
+  var a = e.target.closest('a[data-yt]');
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  var f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0&hl=ko&playsinline=1';
+  f.title = a.getAttribute('aria-label').replace('영상 재생: ', '');
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  a.replaceWith(f); f.focus();
+});

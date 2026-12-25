@@ -288,3 +288,16 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-content:start;max-widt
 .quick svg{width:30px;height:30px;fill:none;stroke:var(--or-d);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .quick a:hover{background:var(--ink);color:#fff}.quick a:hover svg{stroke:var(--or)}
 @media (max-width:820px){.quick .wrap{grid-template-columns:repeat(4,minmax(0,1fr));padding:0}.quick a{padding:12px 2px 10px;font-size:14px;border:0;border-left:1px solid var(--line)}.quick a:last-child{border-right:0}.quick a:nth-child(4n+1){border-left:0}.quick a:nth-child(n+5){border-top:1px solid var(--line)}.quick svg{width:26px;height:26px}}
+
+/* 유튜브 참고 영상 */
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}.vids.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scr{position:relative;aspect-ratio:16/9;background:var(--stone2);border-radius:8px;overflow:hidden}
+.scr a,.scr img,.scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}.scr img{object-fit:cover}
+.scr a::after{content:"";position:absolute;inset:0;background:rgba(15,19,21,.18)}.scr a:hover::after{background:rgba(15,19,21,.02)}
+.scr a:focus-visible{outline-offset:-4px}
+.scr svg{position:absolute;z-index:1;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px}.scr circle{fill:var(--or-d)}.scr path{fill:#fff}.scr a:hover circle{fill:var(--or)}
+.scr span{position:absolute;z-index:1;right:10px;bottom:10px;padding:2px 8px;border-radius:4px;background:rgba(15,19,21,.85);color:#fff;font-size:14.5px;font-weight:600}
+.vid .b{padding-top:16px}.vid h3{font-size:20px;font-weight:750;margin-bottom:4px}.vid p{color:var(--sub)}.vid .src{margin-top:8px;font-size:15px}
+.dark .vid p,.dark .head p{color:#c3c9cc}
+.vids.one{grid-template-columns:minmax(0,1fr)}.one .vid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}.one .vid .b{padding:0}.one .vid h3{font-size:24px;margin-bottom:8px}
+@media (max-width:820px){.vids,.vids.three,.one .vid{grid-template-columns:minmax(0,1fr)}.one .vid{gap:0}.one .vid .b{padding-top:16px}.one .vid h3{font-size:20px}}
