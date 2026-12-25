@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://motionmtec.github.io/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://motionmtec.github.io/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://motionmtec.github.io/3d-printing.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://motionmtec.github.io/about.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://motionmtec.github.io/cases.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://motionmtec.github.io/cmm.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://motionmtec.github.io/contact.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://motionmtec.github.io/equipment.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://motionmtec.github.io/guide.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://motionmtec.github.io/jig.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://motionmtec.github.io/roughness.html</loc><lastmod>2026-12-25</lastmod></url>
 </urlset>

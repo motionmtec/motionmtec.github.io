@@ -1,0 +1,14 @@
+<form id="quote" onsubmit="return false">
+        <label for="q-company"><span>회사명 <i>필수</i></span><input id="q-company" name="company" autocomplete="organization" required></label>
+        <label for="q-name"><span>담당자 <i>필수</i></span><input id="q-name" name="name" autocomplete="name" required></label>
+        <label for="q-phone"><span>연락처</span><input id="q-phone" name="phone" type="tel" autocomplete="tel"></label>
+        <label for="q-email"><span>이메일</span><input id="q-email" name="email" type="email" autocomplete="email"></label>
+        <p class="full hint">연락처와 이메일은 둘 중 하나만 적으셔도 됩니다.</p>
+        <div class="full" role="group" aria-labelledby="svcL"><span class="lb" id="svcL">필요한 서비스</span><div class="chk">
+          <label><input type="checkbox" name="svc" value="3차원 측정">3차원 측정</label><label><input type="checkbox" name="svc" value="조도 측정">조도 측정</label><label><input type="checkbox" name="svc" value="3D 프린팅">3D 프린팅</label><label><input type="checkbox" name="svc" value="지그·치구 제작">지그, 치구</label><label><input type="checkbox" name="svc" value="역설계 데이터">역설계</label></div></div>
+        <label for="q-size">부품 크기, 무게<input id="q-size" name="size" placeholder="예: 1100 × 800 × 150 mm, 85 kg"></label>
+        <label for="q-qty">수량, 희망 납기<input id="q-qty" name="qty" placeholder="예: 3개, 다음 달 10일까지"></label>
+        <label class="full" for="q-msg">요청 내용<textarea id="q-msg" name="msg" placeholder="측정 항목, 공차, 용도 등을 적어 주세요."></textarea></label>
+        <div class="full act"><button class="btn btn-accent" type="button" onclick="sendMail()">메일로 보내기</button><button class="btn btn-line" type="button" onclick="sendSms()">문자로 보내기</button></div>
+        <p class="full hint">휴대폰에서는 메일이나 문자 앱이 열리고, PC에서는 보낼 내용을 복사할 수 있는 창이 뜹니다.</p>
+      </form>
