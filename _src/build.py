@@ -4,7 +4,7 @@
 - _src/pages/*.html: 페이지별 내용 (첫 주석의 JSON이 제목과 설명)
 - _src/parts/*.html: 여러 페이지에서 함께 쓰는 조각, {{part:이름}}으로 불러옴
 """
-import json, re, datetime
+import hashlib, json, re, datetime
 from pathlib import Path
 S = Path(__file__).resolve().parent; OUT = S.parent; URL = 'https://motionmtec.github.io/'
 part = lambda n: (S/'parts'/f'{n}.html').read_text().rstrip('\n')
@@ -36,6 +36,8 @@ for p in sorted((S/'pages').glob('*.html')):
         t = re.sub(r'\{\{part:([\w-]+)\}\}', lambda x: part(x[1]), t)
         t = re.sub(r'\{\{(\w+)\}\}', lambda x: v[x[1]], t)
     assert '{{' not in t, f
+    # 파일 내용이 바뀌면 주소도 바뀌게 해서, 방문자 브라우저에 남은 옛 스타일이 섞이지 않게 함
+    t = re.sub(r'"(assets/[\w.]+)"', lambda x: f'"{x[1]}?v={hashlib.md5((OUT/x[1]).read_bytes()).hexdigest()[:8]}"', t)
     (OUT/f).write_text(t); names.append((f, url))
 today = datetime.date.today().isoformat()
 (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
